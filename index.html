@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Cowflix 30 Dias - Interativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        /* Week Tabs */
+        .week-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .week-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #e5e7eb;
+            color: #111827;
+            transition: all 0.3s ease;
+        }
+
+        .week-btn.active {
+            color: white;
+        }
+
+        .week-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Week Content */
+        .week-content {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .week-content.active {
+            display: block;
+        }
+
+        .week-header {
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid;
+        }
+
+        .week-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .week-header p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* Days */
+        .days-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .day-item {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid;
+        }
+
+        .day-item:hover {
+            background: #f3f4f6;
+            transform: translateX(4px);
+        }
+
+        .day-item.expanded {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .day-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .day-description {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .chevron {
+            transition: transform 0.3s ease;
+        }
+
+        .day-item.expanded .chevron {
+            transform: rotate(180deg);
+        }
+
+        .day-details {
+            display: none;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .day-item.expanded .day-details {
+            display: block;
+        }
+
+        .activities-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .activities-list li {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .activities-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            font-weight: 600;
+        }
+
+        .milestone-badge {
+            display: inline-block;
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #92400e;
+        }
+
+        .milestone-title {
+            font-weight: 600;
+            color: #d97706;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .week-content {
+                padding: 16px;
+            }
+
+            .week-tabs {
+                gap: 8px;
+            }
+
+            .week-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Roadmap Cowflix 30 Dias</h1>
+            <p>Estratégia de Crescimento Estruturada: Teste A/B, Remarketing e Feedback</p>
+        </div>
+
+        <!-- Week Tabs -->
+        <div class="week-tabs">
+            <button class="week-btn active" onclick="switchWeek(1, '#16a34a')">Semana 1</button>
+            <button class="week-btn" onclick="switchWeek(2, '#2563eb')">Semana 2</button>
+            <button class="week-btn" onclick="switchWeek(3, '#7c3aed')">Semana 3</button>
+            <button class="week-btn" onclick="switchWeek(4, '#ea580c')">Semana 4</button>
+        </div>
+
+        <!-- Week Contents -->
+        <div id="week-1" class="week-content active">
+            <div class="week-header" style="border-bottom-color: #16a34a;">
+                <h2>Semana 1: Configuração e Lançamento</h2>
+                <p>Foco: Atração e Validação de Mensagem | Teste A/B</p>
+            </div>
+            <div class="days-list" id="days-week-1"></div>
+            <div class="progress-section">
+                <div class="progress-label">Progresso do Roadmap</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="week-2" class="week-content">
+            <div class="week-header" style="border-bottom-color: #2563eb;">
+                <h2>Semana 2: Remarketing e Feedback</h2>
+                <p>Foco: Retenção e Inteligência de Dados | Remarketing + Feedback</p>
+            </div>
+            <div class="days-list" id="days-week-2"></div>
+            <div class="progress-section">
+                <div class="progress-label">Progresso do Roadmap</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="week-3" class="week-content">
+            <div class="week-header" style="border-bottom-color: #7c3aed;">
+                <h2>Semana 3: Análise e Otimização</h2>
+                <p>Foco: Análise de Dados e Ajustes em Tempo Real | Análise + Otimização</p>
+            </div>
+            <div class="days-list" id="days-week-3"></div>
+            <div class="progress-section">
+                <div class="progress-label">Progresso do Roadmap</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="week-4" class="week-content">
+            <div class="week-header" style="border-bottom-color: #ea580c;">
+                <h2>Semana 4: Consolidação e Escala</h2>
+                <p>Foco: ROI e Próximos Passos | Consolidação + Escala</p>
+            </div>
+            <div class="days-list" id="days-week-4"></div>
+            <div class="progress-section">
+                <div class="progress-label">Progresso do Roadmap</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const weeks = [
+            {
+                week: 1,
+                color: '#16a34a',
+                days: [
+                    { day: 1, title: 'Definir Headlines', description: 'Criar 2 headlines: uma com foco técnico, outra financeiro', activities: ['Pesquisar abordagens', 'Definir tom de voz', 'Escolher conteúdo suporte'] },
+                    { day: 2, title: 'Escolher Conteúdo', description: 'Selecionar conteúdo que suporte cada abordagem', activities: ['Revisar biblioteca de conteúdo', 'Criar variações', 'Preparar assets'] },
+                    { day: 3, title: 'Configurar UTMs', description: 'Configurar rastreamento preciso em Meta Ads e Google Ads', activities: ['Criar UTM parameters', 'Testar links', 'Validar rastreamento'] },
+                    { day: 4, title: '🚀 Lançar Teste A/B', description: 'Iniciar coleta de dados de CTR', activities: ['Ativar campanhas', 'Monitorar primeiras impressões', 'Validar dados'], isMilestone: true, milestoneTitle: 'Dia 4 - Teste A/B de Mensagem', milestoneDesc: 'Definição do gatilho mental que mais ressoa com o ICP' },
+                    { day: 5, title: 'Monitorar', description: 'Acompanhar performance inicial', activities: ['Revisar CTR', 'Verificar conversões', 'Identificar anomalias'] },
+                    { day: 6, title: 'Verificar Dados', description: 'Validar integridade dos dados', activities: ['Cruzar dados', 'Verificar UTMs', 'Confirmar rastreamento'] },
+                    { day: 7, title: 'Validar Rastreamento', description: 'Garantir que tudo está funcionando corretamente', activities: ['Teste final', 'Documentar setup', 'Preparar para próxima semana'] }
+                ]
+            },
+            {
+                week: 2,
+                color: '#2563eb',
+                days: [
+                    { day: 8, title: 'Criar Públicos', description: 'Criar públicos de Remarketing: Visitantes e Checkout', activities: ['Definir segmentos', 'Criar públicos no Meta', 'Testar direcionamento'] },
+                    { day: 9, title: 'Segmentar', description: 'Segmentar quem demonstrou interesse', activities: ['Analisar comportamento', 'Criar micro-segmentos', 'Preparar mensagens'] },
+                    { day: 10, title: 'Gravar Vídeo', description: 'Produzir vídeo de suporte técnico', activities: ['Planejar roteiro', 'Gravar conteúdo', 'Fazer edição básica'] },
+                    { day: 11, title: 'Editar Vídeo', description: 'Finalizar edição e preparar material', activities: ['Edição profissional', 'Adicionar legendas', 'Preparar variações'] },
+                    { day: 12, title: '🚀 Lançar Remarketing', description: 'Iniciar campanha de recuperação de leads', activities: ['Ativar campanhas', 'Monitorar primeiras conversões', 'Validar dados'], isMilestone: true, milestoneTitle: 'Dia 12 - Recuperação Ativa', milestoneDesc: 'Implementação de remarketing e suporte via WhatsApp' },
+                    { day: 13, title: 'Criar Pesquisa', description: 'Criar pesquisa pós-venda de Feedback', activities: ['Definir perguntas', 'Criar formulário', 'Testar fluxo'] },
+                    { day: 14, title: 'Integrar Feedback', description: 'Integrar pesquisa com plataforma de vendas', activities: ['Conectar Typeform', 'Testar integração', 'Ativar para novos alunos'] }
+                ]
+            },
+            {
+                week: 3,
+                color: '#7c3aed',
+                days: [
+                    { day: 15, title: '📊 Análise do Vencedor A/B', description: 'Definição do Tom de Voz Oficial', activities: ['Comparar CTR', 'Identificar vencedor', 'Analisar padrões', 'Definir tom'], isMilestone: true, milestoneTitle: 'Dia 15 - Tom de Voz Oficial', milestoneDesc: 'Consolidação da comunicação baseada em dados reais' },
+                    { day: 16, title: 'Ajustar Anúncios', description: 'Reescrever todos os anúncios com headline vencedora', activities: ['Atualizar Meta Ads', 'Atualizar Google Ads', 'Revisar cópia'] },
+                    { day: 17, title: 'Escalar Investimento', description: 'Aumentar investimento no anúncio vencedor', activities: ['Aumentar orçamento', 'Pausar anúncio perdedor', 'Monitorar performance'] },
+                    { day: 18, title: 'Monitorar Conversões', description: 'Acompanhar conversões do Remarketing', activities: ['Revisar dados', 'Identificar padrões', 'Ajustar bids'] },
+                    { day: 19, title: 'Coletar Feedback', description: 'Coletar respostas da Pesquisa de Feedback', activities: ['Revisar respostas', 'Categorizar feedback', 'Identificar insights'] },
+                    { day: 20, title: 'Monitorar CPA', description: 'Monitorar Custo por Aquisição', activities: ['Calcular CPA', 'Comparar com benchmark', 'Otimizar bids'] },
+                    { day: 21, title: 'Identificar Padrões', description: 'Identificar padrões de compra', activities: ['Analisar dados', 'Criar segmentos', 'Preparar insights'] }
+                ]
+            },
+            {
+                week: 4,
+                color: '#ea580c',
+                days: [
+                    { day: 22, title: 'Cruzar Dados', description: 'Analisar qual conteúdo gerou mais vendas', activities: ['Correlacionar dados', 'Validar estratégia campeã', 'Calcular CPA por canal'] },
+                    { day: 23, title: 'Análise Profunda', description: 'Análise profunda do funil de conversão', activities: ['Revisar funil', 'Identificar gargalos', 'Propor otimizações'] },
+                    { day: 24, title: 'Consolidar Aprendizados', description: 'Consolidar aprendizados principais', activities: ['Documentar insights', 'Criar relatório', 'Preparar apresentação'] },
+                    { day: 25, title: 'Otimizar Página', description: 'Atualizar página de vendas com feedback', activities: ['Implementar mudanças', 'Testar variações', 'Validar melhorias'] },
+                    { day: 26, title: 'Testar Novas Variações', description: 'Testar novas variações baseadas em dados', activities: ['Criar variações', 'Lançar testes', 'Monitorar performance'] },
+                    { day: 27, title: 'Melhorar Conversão', description: 'Melhorar conversão orgânica', activities: ['Otimizar SEO', 'Melhorar UX', 'Testar CTAs'] },
+                    { day: 28, title: 'Preparar Relatório', description: 'Preparar Relatório Final de ROI', activities: ['Compilar dados', 'Criar visualizações', 'Escrever análise'] },
+                    { day: 29, title: 'Documentar Aprendizados', description: 'Documentar aprendizados principais', activities: ['Escrever insights', 'Criar playbook', 'Preparar recomendações'] },
+                    { day: 30, title: '📊 Consolidação Completa', description: 'Motor de Vendas Identificado e Validado', activities: ['Apresentar relatório', 'Planejar próximo ciclo', 'Definir estratégia de escala'], isMilestone: true, milestoneTitle: 'Dia 30 - Motor de Vendas Identificado', milestoneDesc: 'Plano de escala de tráfego com crescimento previsível' }
+                ]
+            }
+        ];
+
+        function renderWeek(weekNum) {
+            const week = weeks[weekNum - 1];
+            const container = document.getElementById(`days-week-${weekNum}`);
+            container.innerHTML = '';
+
+            week.days.forEach((day, index) => {
+                const dayEl = document.createElement('div');
+                dayEl.className = 'day-item';
+                dayEl.style.borderLeftColor = week.color;
+                dayEl.onclick = () => toggleDay(dayEl);
+
+                let html = `
+                    <div class="day-header">
+                        <div>
+                            <div class="day-title">Dia ${day.day}: ${day.title}</div>
+                            <div class="day-description">${day.description}</div>
+                        </div>
+                        <div class="chevron">▼</div>
+                    </div>
+                    <div class="day-details">
+                        <ul class="activities-list">
+                            ${day.activities.map(a => `<li>${a}</li>`).join('')}
+                        </ul>
+                `;
+
+                if (day.isMilestone) {
+                    html += `<div class="milestone-badge"><span class="milestone-title">${day.milestoneTitle}</span><br>${day.milestoneDesc}</div>`;
+                }
+
+                html += '</div>';
+                dayEl.innerHTML = html;
+                container.appendChild(dayEl);
+            });
+        }
+
+        function toggleDay(element) {
+            element.classList.toggle('expanded');
+        }
+
+        function switchWeek(weekNum, color) {
+            // Hide all weeks
+            document.querySelectorAll('.week-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.week-btn').forEach(el => {
+                el.classList.remove('active');
+                el.style.background = '#e5e7eb';
+                el.style.color = '#111827';
+            });
+
+            // Show selected week
+            document.getElementById(`week-${weekNum}`).classList.add('active');
+            event.target.classList.add('active');
+            event.target.style.background = color;
+            event.target.style.color = 'white';
+
+            renderWeek(weekNum);
+        }
+
+        // Initial render
+        renderWeek(1);
+    </script>
+</body>
+</html>
